@@ -1,5 +1,5 @@
 
-name: Build YCF 2.0 APK
+name: Build YCF APK
 
 on:
   push:
@@ -14,13 +14,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract YCF project
+        run: |
+          unzip -q YCF-1.0-DEV-Source.zip -d source
+          test -f source/package.json
+          test -f source/settings.gradle
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
 
-      - name: Build Chessground assets
+      - name: Install dependencies and build Chessground
         run: |
+          cd source
           npm install
           npm run build:web
 
@@ -40,16 +47,18 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build APK
-        run: gradle --no-daemon assembleDebug
+      - name: Build YCF APK
+        run: |
+          cd source
+          gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: YCF-2.0-DEV-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: source/app/build/outputs/apk/debug/app-debug.apk
           
