@@ -1,107 +1,113 @@
-# Yuforik's Chess Fusion (YCF)
+♟️ Yuforik's Chess Fusion (YCF)
 
-**YCF** is an experimental Android chess-variant project built around *Chess Fusion*: a local, two-player game where a rook can fuse with another friendly piece to create a hybrid piece.
+Rethinking chess, one fusion at a time.
 
-> **Development status:** prototype. This repository is not yet a complete or rules-verified Chess Fusion game. The current build is an early Android/WebView interface prototype; do not assume that every rule described below is implemented in the app.
+Yuforik's Chess Fusion (YCF) is an experimental Android chess application built with AI assistance. It introduces a custom chess variant where rooks can fuse with other friendly pieces to create five unique hybrid pieces, each with its own abilities and mechanics.
 
-## Project goals
+YCF combines traditional chess concepts with creative mechanics, all inside a modern Dark Glass interface.
 
-- Two players on one Android device.
-- Dark Glass visual direction.
-- Offline-first play.
-- A move history using FCAN (Fusion Chess Algebraic Notation).
-- A rules engine for standard chess and the Chess Fusion pieces.
+✨ Current Features
 
-## Fusion pieces
+- ♟️ Chess Fusion: a custom chess variant with five fusion pieces.
+- 🔀 Five unique fusions: Torreón, Torraballo, Torralfil, Torrey and Torrama.
+- 👥 Local multiplayer: two players can play on the same device.
+- 📝 FCAN notation: a custom algebraic notation system for fusion moves.
+- 🎨 Dark Glass UI: a modern dark interface.
+- 📖 Custom rules: unique movement, cooldowns, captures and special mechanics for fusion pieces.
+- 📱 Android application: designed for mobile gameplay.
 
-| FCAN code | Name | Fusion |
-|---|---|---|
-| `RP` | Torreón | Rook + pawn |
-| `RN` | Torraballo | Rook + knight |
-| `RB` | Torralfil | Rook + bishop |
-| `RK` | Torrey | Rook + king |
-| `RQ` | Torrama | Rook + all other piece abilities |
+🔀 The Five Fusion Pieces
 
-The names and codes are part of the project's proposed notation. Rule details and edge cases still need to be formalized and tested before the engine can be considered complete.
+Piece| Fusion| Main abilities
+Torreón (RP)| Rook + Pawn| Rook movement, pawn-style diagonal captures and promotion mechanics.
+Torraballo (RN)| Rook + Knight| Rook movement and a limited knight jump.
+Torralfil (RB)| Rook + Bishop| Rook and bishop movement, equivalent to a queen.
+Torrey (RK)| Rook + King| Rook and king movement, plus a special separation mechanic.
+Torrama (RQ)| Rook + Queen| Multiple movement abilities and special jumps.
 
-## FCAN notation
+Special Mechanics
 
-FCAN extends standard algebraic chess notation:
+- Torreón: can promote under its pawn-related rules, choosing between a bishop and a knight.
+- Torraballo: can use its knight jump once every three turns belonging to its owner.
+- Torralfil: combines rook and bishop movement.
+- Torrey: has a check-counter-based separation mechanic. The rook stays in place while the king relocates to a safe square chosen by the opponent.
+- Torrama: can jump two or three squares horizontally, vertically or diagonally, passing over intervening pieces. Its jump has a cooldown.
 
-- `x` is mandatory for every capture.
-- `+` means check.
-- `#` means checkmate.
-- `~` marks a special Torrama jump.
-- `%` marks Torrey's defusion.
-- For defusion, write the rook's destination first, then a comma, then the king's destination.
+📝 FCAN — Fusion Chess Algebraic Notation
+
+YCF introduces Fusion Chess Algebraic Notation (FCAN) to represent moves made by fusion pieces.
 
 Examples:
 
-| Notation | Meaning |
-|---|---|
-| `RPxd4+` | Torreón captures on d4 and gives check. |
-| `RBxf7#` | Torralfil captures on f7 and gives checkmate. |
-| `RKxc3` | Torrey captures on c3. |
-| `RNc8` | Torraballo moves to c8. |
-| `RQxe4#` | Torrama captures on e4 and gives checkmate. |
-| `~RQxe4#` | Torrama captures on e4 with its special jump and gives checkmate. |
-| `%RKe6,e8` | Torrey defuses; the rook remains/goes to e6 and the king goes to e8. |
+Notation| Meaning
+"RPxd4+"| Torreón captures on d4 and gives check.
+"RBxf7#"| Torralfil captures on f7 and checkmates.
+"RKxc3"| Torrey captures on c3.
+"RNc8"| Torraballo moves to c8.
+"RQxe4#"| Torrama captures on e4 and checkmates.
+"~RQxe4#"| Torrama performs a special jump capture and checkmates.
+"%RKe6,e8"| Torrey separates, leaving the rook on e6 and relocating the king to e8.
 
-Ordinary pieces retain standard algebraic notation. Disambiguation, promotion notation, castling, en passant, and other edge cases need to be specified consistently in the full FCAN standard.
+FCAN Symbols
 
-## Android project
+- "x" — Capture.
+- "+" — Check.
+- "#" — Checkmate.
+- "~" — Special Torrama jump.
+- "%" — Torrey separation.
 
-The Android app uses a native `WebView` activity to display local HTML assets.
+🎮 Gameplay
 
-- Application ID: `com.yuforik.ycf`
-- Minimum SDK: 31 (Android 12)
-- Compile SDK: 35
-- Target SDK: 35
-- Android Gradle Plugin: 8.7.3
+YCF currently focuses on local two-player gameplay, allowing two people to play on the same device.
 
-## Build a debug APK
+The application includes its own Chess Fusion rules and notation system.
 
-### Requirements
+🤖 AI-Assisted Development
 
-- JDK 17 or later compatible with the Android Gradle Plugin.
-- Android SDK Platform 35 and Android Build Tools 35.0.0.
-- Gradle 8.9 (or a compatible Gradle wrapper).
+YCF was developed with the assistance of artificial intelligence tools.
 
-From the Android project root (the directory containing `settings.gradle`), run:
+AI assistance was used as part of the development process, while the game's concept, fusion-piece designs, custom mechanics and project direction were defined by the creator.
 
-```bash
-gradle --no-daemon assembleDebug
-```
+The project demonstrates how AI-assisted development can help turn an original game concept into a functional application.
 
-The debug APK is normally written to:
+📱 Technology & Platform
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+- Platform: Android
+- Target architecture: ARM64
+- Interface: Dark Glass
+- Development: AI-assisted
+- Gameplay: Local multiplayer
 
-A debug APK is for testing. Before publishing, configure a release build, create and securely store a signing key, and review application permissions and distribution requirements.
+📦 Repository Contents
 
-## Build with GitHub Actions
+The repository includes the development source and project files.
 
-A workflow can build the project in the cloud so development can be managed from a phone. The workflow must first extract the source archive (if the project is uploaded as a ZIP), then run `assembleDebug` from the directory containing the Android Gradle files. Upload the resulting `app-debug.apk` as a workflow artifact.
+Source archive:
 
-Do not commit signing keys, passwords, tokens, or other secrets to the repository.
+"YCF-1.0-DEV-Source.zip"
 
-## Planned work
+🚧 Future Development
 
-- Implement and validate all standard chess legal moves and game-ending conditions.
-- Implement fusion creation, fused-piece movement, capture consequences, and fusion restrictions.
-- Formalize Torreón promotion behavior.
-- Implement Torraballo's knight-move cooldown.
-- Implement Torrey's check counter, safe defusion, and destination selection.
-- Implement Torrama's special jump and two-own-turn cooldown.
-- Complete FCAN parsing, generation, and move-history replay.
-- Add automated rules tests and save/resume support.
+YCF is an evolving project. Future improvements may include additional game modes, engine integration, improved AI and further refinements to the Fusion mechanics.
 
-## Contributing and rule changes
+Features not yet released are not considered part of the current version.
 
-Chess Fusion is an evolving variant. Proposed rule changes should include a clear description, an example position or move sequence where useful, and the expected FCAN notation. Update the rules documentation and tests together when a rule is accepted.
+🤝 Contributions
 
-## License
+Suggestions, bug reports and contributions are welcome.
 
-No license has been assigned yet. All rights are reserved by the project author unless a license is added explicitly.
+Feel free to open an issue or submit a pull request.
+
+♟️ Philosophy
+
+Chess doesn't have to end with the pieces we already know.
+
+YCF explores what happens when traditional chess pieces combine into something new.
+
+Stockfish stays untouched. YCF creates its own rules.
+
+---
+
+Created by Yuforik.
+
+Yuforik's Chess Fusion — YCF.
